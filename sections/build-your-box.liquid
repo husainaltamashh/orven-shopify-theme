@@ -1,0 +1,140 @@
+{%- comment -%}
+  =========================================================================
+  ORVEN · BUILD YOUR BOX
+  Page: templates/page.build-your-box.json  →  /pages/build-your-box
+  JS:   assets/build-your-box.js   (picking + one-click add to cart)
+  CSS:  assets/orven.css           (search "BUILD YOUR BOX")
+
+  The shopper picks `box_size` products (default 3), chooses a size for
+  each, then ONE click adds them all to the cart with a shared hidden
+  `_box_id` property. The cart groups them as one box
+  (snippets/orven-box-header.liquid). No apps.
+  =========================================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign box_collection = section.settings.collection | default: collections.all
+  assign box_size = section.settings.box_size
+-%}
+
+<build-your-box
+  class="byb color-{{ section.settings.color_scheme }} gradient"
+  data-box-size="{{ box_size }}"
+  data-box-name="{{ section.settings.box_name | escape }}"
+>
+  <div class="page-width byb__inner">
+
+    {%- comment -%} ---------- Intro ---------- {%- endcomment -%}
+    <header class="byb__intro">
+      <p class="byb__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="byb__title">{{ section.settings.heading | escape }}</h1>
+      <div class="byb__text rte">{{ section.settings.text }}</div>
+
+      <ol class="byb__steps">
+        <li><span>01</span>Pick any {{ box_size }} pieces</li>
+        <li><span>02</span>Choose a size for each</li>
+        <li><span>03</span>Add the whole box in one click</li>
+      </ol>
+    </header>
+
+    <div class="byb__layout">
+
+      {%- comment -%} ---------- Product grid ---------- {%- endcomment -%}
+      <ul class="byb__grid" role="list">
+        {%- for product in box_collection.products limit: section.settings.products_to_show -%}
+          {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+          <li class="byb-card" data-product-id="{{ product.id }}">
+            <div class="byb-card__media">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', class: 'byb-card__img' }}
+              {%- endif -%}
+              <span class="byb-card__check" aria-hidden="true">✓ In box</span>
+            </div>
+
+            <div class="byb-card__info">
+              <h2 class="byb-card__title">{{ product.title | escape }}</h2>
+              <p class="byb-card__price">{{ product.price | money }}</p>
+
+              {%- comment -%} Size picker: one <option> per available variant {%- endcomment -%}
+              <label class="visually-hidden" for="byb-size-{{ product.id }}">Size</label>
+              <select class="byb-card__size" id="byb-size-{{ product.id }}">
+                {%- for variant in product.variants -%}
+                  <option
+                    value="{{ variant.id }}"
+                    data-price="{{ variant.price }}"
+                    {% unless variant.available %}disabled{% endunless %}
+                    {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                  >
+                    {{ variant.title | escape }}{% unless variant.available %} – sold out{% endunless %}
+                  </option>
+                {%- endfor -%}
+              </select>
+
+              <button
+                type="button"
+                class="byb-card__toggle button button--secondary"
+                data-title="{{ product.title | escape }}"
+                data-image="{{ product.featured_image | image_url: width: 160 }}"
+              >
+                Add to box
+              </button>
+            </div>
+          </li>
+        {%- else -%}
+          <li class="byb__empty">Add products to the chosen collection to fill this box.</li>
+        {%- endfor -%}
+      </ul>
+
+      {%- comment -%} ---------- Box tray (sticky on desktop, bottom bar on phone) ---------- {%- endcomment -%}
+      <aside class="byb-tray" aria-labelledby="byb-tray-title">
+        <div class="byb-tray__head">
+          <h2 id="byb-tray-title" class="byb-tray__title">{{ section.settings.box_name | escape }}</h2>
+          <p class="byb-tray__count" aria-live="polite"><span data-count>0</span> of {{ box_size }} chosen</p>
+        </div>
+
+        <div class="byb-tray__progress" aria-hidden="true"><span data-progress></span></div>
+
+        <ul class="byb-tray__slots" role="list" data-slots>
+          {%- for i in (1..box_size) -%}
+            <li class="byb-slot byb-slot--empty"><span>{{ i }}</span></li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="byb-tray__total">
+          <span>Box total</span>
+          <strong data-total>{{ 0 | money }}</strong>
+        </div>
+
+        <button type="button" class="byb-tray__add button" data-add disabled>
+          Add box to cart
+        </button>
+        <p class="byb-tray__error" role="alert" data-error hidden></p>
+        <p class="byb-tray__note">All {{ box_size }} pieces are packed and shipped together.</p>
+      </aside>
+    </div>
+  </div>
+
+  {%- comment -%} Money format for JS price display, e.g. "₹{{amount}}" {%- endcomment -%}
+  <script type="application/json" data-money-format>{{ shop.money_format | json }}</script>
+</build-your-box>
+
+<script src="{{ 'build-your-box.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Build your box",
+  "tag": "section",
+  "class": "section section-build-your-box",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Chapter I · The Knights" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your box" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pick any three pieces, choose your sizes and add the whole box to your cart in one click. Packed and shipped together.</p>" },
+    { "type": "text", "id": "box_name", "label": "Box name (shown in cart)", "default": "Your Orven Box" },
+    { "type": "range", "id": "box_size", "label": "Pieces per box", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "collection", "id": "collection", "label": "Products to choose from", "info": "Leave empty to use all products" },
+    { "type": "range", "id": "products_to_show", "label": "Max products", "min": 4, "max": 48, "step": 4, "default": 24 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Build your box" }]
+}
+{% endschema %}

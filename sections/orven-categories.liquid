@@ -1,0 +1,57 @@
+{%- comment -%}
+  =========================================================================
+  ORVEN · SHOP BY CATEGORY
+  One tile per product type (Hoodies, Jeans, …). Each tile links to
+  Shopify's built-in product-type page: /collections/types?q=<type>
+  (no collections or apps needed). The tile image is the first product
+  of that type. Styles: assets/orven.css → "CATEGORIES".
+  =========================================================================
+{%- endcomment -%}
+
+{%- assign types = section.settings.types | split: ',' -%}
+
+<section class="orven-categories color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="orven-section-head">
+      <p class="orven-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="orven-section-title">{{ section.settings.heading | escape }}</h2>
+    </div>
+
+    <ul class="orven-categories__grid" role="list">
+      {%- for raw_type in types -%}
+        {%- liquid
+          assign type = raw_type | strip
+          assign cover = blank
+          for product in collections.all.products
+            if product.type == type
+              assign cover = product.featured_image
+              break
+            endif
+          endfor
+        -%}
+        <li>
+          <a class="orven-categories__tile" href="{{ type | url_for_type }}">
+            {%- if cover != blank -%}
+              {{ cover | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}
+            {%- endif -%}
+            <span class="orven-categories__label">{{ type | escape }} <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Orven categories",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The armoury" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
+    { "type": "text", "id": "types", "label": "Product types (comma separated)", "default": "Hoodies, Jeans, Jackets, Sweatshirts" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Orven categories" }]
+}
+{% endschema %}

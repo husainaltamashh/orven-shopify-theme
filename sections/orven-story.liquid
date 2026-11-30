@@ -1,0 +1,45 @@
+{%- comment -%}
+  =========================================================================
+  ORVEN · BRAND STORY
+  The Orven crest (assets/orven-favicon-512.png) next to a short story
+  and 3 facts.
+  Styles: assets/orven.css → "STORY".
+  =========================================================================
+{%- endcomment -%}
+
+<section class="orven-story color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width orven-story__grid">
+    <img
+      class="orven-story__crest"
+      src="{{ 'orven-favicon-512.png' | asset_url }}"
+      alt="The House of Orven crest"
+      width="512"
+      height="512"
+      loading="lazy"
+    >
+    <div class="orven-story__copy">
+      <p class="orven-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="orven-section-title">{{ section.settings.heading | escape }}</h2>
+      <div class="rte orven-story__text">{{ section.settings.text }}</div>
+      <ul class="orven-story__facts" role="list">
+        <li><strong>Embroidered</strong><span>not printed</span></li>
+        <li><strong>Heavyweight</strong><span>cotton & denim</span></li>
+        <li><strong>Made in India</strong><span>small batches</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Orven story",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The House" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A serpent, a flower, a crest." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Orven is a house of storytellers. Every chapter is a world: knights, dragons, sakura and the dark between them. We stitch those stories onto clothes you can live in.</p>" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-5" }
+  ],
+  "presets": [{ "name": "Orven story" }]
+}
+{% endschema %}
