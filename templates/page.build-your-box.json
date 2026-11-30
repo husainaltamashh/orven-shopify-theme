@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "builder": {
+      "type": "build-your-box",
+      "settings": {
+        "eyebrow": "Chapter I · The Knights",
+        "heading": "Build your box",
+        "text": "<p>Pick any three pieces, choose your sizes and add the whole box to your cart in one click. Packed and shipped together.</p>",
+        "box_name": "Your Orven Box",
+        "box_size": 3,
+        "collection": "",
+        "products_to_show": 24,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": ["builder"]
+}

@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "hero": {
+      "type": "orven-hero",
+      "settings": {
+        "eyebrow": "Chapter I \u00b7 The Knights",
+        "heading": "Wear the legend.",
+        "text": "Embroidered knights, dragons and sakura on heavyweight streetwear. Made in India, built to be worn hard.",
+        "button_label_1": "Shop the drop",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Build your box",
+        "button_link_2": "/pages/build-your-box",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "marquee": {
+      "type": "orven-marquee",
+      "settings": {
+        "phrases": "Embroidered in India\nChapter I \u00b7 The Knights\nBuild your box of 3\nFree shipping on prepaid orders\nHeavyweight cotton",
+        "color_scheme": "scheme-4"
+      }
+    },
+    "new_in": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "New in the armoury",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "quick_add": "standard"
+      }
+    },
+    "box_promo": {
+      "type": "orven-box-promo",
+      "settings": {
+        "eyebrow": "New",
+        "heading": "Build your own box",
+        "button_label": "Start your box",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "categories": {
+      "type": "orven-categories",
+      "settings": {
+        "eyebrow": "The armoury",
+        "heading": "Shop by category",
+        "types": "Hoodies, Jeans, Jackets, Sweatshirts",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "story": {
+      "type": "orven-story",
+      "settings": {
+        "eyebrow": "The House",
+        "heading": "A serpent, a flower, a crest.",
+        "text": "<p>Orven is a house of storytellers. Every chapter is a world: knights, dragons, sakura and the dark between them. We stitch those stories onto clothes you can live in.</p>",
+        "color_scheme": "scheme-5"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "new_in",
+    "box_promo",
+    "categories",
+    "story"
+  ]
+}
