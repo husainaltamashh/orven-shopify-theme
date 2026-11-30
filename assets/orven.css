@@ -1,0 +1,249 @@
+/* =========================================================================
+   ORVEN · BRAND STYLES FOR DAWN
+   Loaded after base.css in layout/theme.liquid, so these rules win.
+   Colours come from the theme's colour schemes (config/settings_data.json):
+     scheme-1 bone #F4F1EC · scheme-2 white · scheme-3 ink #0E0E0E
+     scheme-4 oxblood #5A1621 · scheme-5 stone #E6E0D6
+   Dawn gives every section rgb(var(--color-foreground)) / --color-background.
+
+   TABLE OF CONTENTS (search the name)
+    1. BASE TYPE
+    2. HEADER + ANNOUNCEMENT
+    3. MOBILE MENU (drawer)
+    4. BUTTONS + SHARED PIECES
+    5. HERO
+    6. MARQUEE
+    7. BOX PROMO
+    8. CATEGORIES
+    9. STORY
+   10. PRODUCT CARDS
+   11. FOOTER
+   12. BUILD YOUR BOX (page)
+   13. CART BOX GROUPING (cart page + drawer)
+   ========================================================================= */
+
+/* ---------- 1. BASE TYPE ---------- */
+:root {
+  --orven-oxblood: #5a1621;
+  --orven-gold: #b8955a;
+  --orven-ease: cubic-bezier(.2, .7, .2, 1);
+}
+h1, h2, h3, .h0, .h1, .h2 { letter-spacing: .01em; }
+.orven-eyebrow {
+  margin: 0 0 1.2rem;
+  font-size: 1.15rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+.orven-section-title { margin: 0; font-size: clamp(3rem, 5vw, 4.6rem); }
+.orven-section-head { margin-bottom: 3.2rem; }
+
+/* ---------- 2. HEADER + ANNOUNCEMENT ---------- */
+.orven-logo { width: 17rem; height: auto; }            /* logo from theme assets */
+@media (max-width: 749px) { .orven-logo { width: 13rem; } }
+.announcement-bar__message { letter-spacing: .14em; text-transform: uppercase; font-size: 1.15rem; }
+.header__menu-item { letter-spacing: .14em; text-transform: uppercase; font-size: 1.3rem; }
+
+/* ---------- 3. MOBILE MENU (drawer) ---------- */
+.menu-drawer { background: #f4f1ec; }
+.menu-drawer__menu-item {
+  font-family: var(--font-heading-family);
+  font-size: 2.6rem;
+  padding: 1.1rem 3.2rem;
+  border-bottom: 1px solid rgba(17, 17, 17, .08);
+}
+.orven-drawer-cta {                                      /* promo card added in snippets/header-drawer.liquid */
+  display: grid;
+  gap: .4rem;
+  margin: 2.4rem 3.2rem;
+  padding: 2rem;
+  background: #0e0e0e;
+  color: #f4f1ec;
+  text-decoration: none;
+}
+.orven-drawer-cta__eyebrow { font-size: 1.1rem; letter-spacing: .24em; text-transform: uppercase; color: var(--orven-gold); }
+.orven-drawer-cta__title { font-family: var(--font-heading-family); font-size: 2.8rem; }
+.orven-drawer-cta__text { font-size: 1.3rem; opacity: .8; }
+
+/* ---------- 4. BUTTONS + SHARED PIECES ---------- */
+.button { letter-spacing: .18em; text-transform: uppercase; font-size: 1.3rem; min-height: 5rem; padding: 0 3rem; }
+
+/* ---------- 5. HERO ---------- */
+.orven-hero { padding: 6rem 0 7rem; overflow: hidden; }
+.orven-hero__grid { display: grid; gap: 4rem; align-items: center; }
+.orven-hero__title { margin: 0; font-size: clamp(4.6rem, 9vw, 9.6rem); line-height: .95; }
+.orven-hero__text { max-width: 44rem; margin: 2rem 0 3rem; font-size: 1.6rem; opacity: .8; }
+.orven-hero__actions { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.orven-hero__collage { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: repeat(2, 22rem); gap: 1.2rem; }
+.orven-hero__tile { position: relative; display: block; overflow: hidden; background: #1b1b1b; }
+.orven-hero__tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--orven-ease); }
+.orven-hero__tile:hover img { transform: scale(1.05); }
+.orven-hero__tile--1 { grid-row: 1 / 3; }
+.orven-hero__tag {
+  position: absolute; left: 1rem; bottom: 1rem; padding: .4rem .9rem;
+  background: rgba(14, 14, 14, .75); color: #f4f1ec;
+  font-size: 1.1rem; letter-spacing: .08em;
+}
+@media (min-width: 990px) {
+  .orven-hero { padding: 9rem 0 10rem; }
+  .orven-hero__grid { grid-template-columns: 1fr 1.1fr; gap: 6rem; }
+  .orven-hero__collage { grid-template-rows: repeat(2, 30rem); }
+}
+
+/* ---------- 6. MARQUEE ---------- */
+.orven-marquee { overflow: hidden; padding: 1.6rem 0; }
+.orven-marquee__track { display: flex; width: max-content; animation: orven-marquee 40s linear infinite; }
+.orven-marquee__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.orven-marquee__list li {
+  display: flex; align-items: center; gap: 3rem; padding-right: 3rem; white-space: nowrap;
+  font-family: var(--font-heading-family); font-size: 2rem; font-style: italic;
+}
+.orven-marquee__list li::after { content: "✦"; font-style: normal; font-size: 1.2rem; color: var(--orven-gold); }
+@keyframes orven-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- 7. BOX PROMO ---------- */
+.orven-box-promo { padding: 7rem 0; overflow: hidden; }
+.orven-box-promo__grid { display: grid; gap: 5rem; align-items: center; }
+.orven-box-promo__stack { position: relative; height: 38rem; max-width: 46rem; width: 100%; margin: 0 auto; }
+.orven-box-promo__card { position: absolute; width: 58%; aspect-ratio: 3 / 4; overflow: hidden; border: 6px solid #f4f1ec; box-shadow: 0 20px 40px rgba(0, 0, 0, .45); }
+.orven-box-promo__card img { width: 100%; height: 100%; object-fit: cover; }
+.orven-box-promo__card--1 { left: 0; top: 2rem; transform: rotate(-7deg); }
+.orven-box-promo__card--2 { left: 21%; top: 0; transform: rotate(2deg); z-index: 2; }
+.orven-box-promo__card--3 { right: 0; top: 3rem; transform: rotate(8deg); }
+.orven-box-promo__title { margin: 0; font-size: clamp(3.6rem, 6vw, 6rem); }
+.orven-box-promo__steps { margin: 2.4rem 0 3.2rem; padding: 0; list-style: none; display: grid; gap: 1.2rem; font-size: 1.6rem; }
+.orven-box-promo__steps span { display: inline-block; width: 4rem; font-family: var(--font-heading-family); color: var(--orven-gold); }
+@media (min-width: 990px) { .orven-box-promo__grid { grid-template-columns: 1fr 1fr; } .orven-box-promo__stack { height: 46rem; } }
+
+/* ---------- 8. CATEGORIES ---------- */
+.orven-categories { padding: 6rem 0; }
+.orven-categories__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.orven-categories__tile { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #e6e0d6; color: #f4f1ec; text-decoration: none; }
+.orven-categories__tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--orven-ease); }
+.orven-categories__tile:hover img { transform: scale(1.06); }
+.orven-categories__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(0, 0, 0, .65)); }
+.orven-categories__label { position: absolute; z-index: 1; left: 1.6rem; bottom: 1.4rem; font-family: var(--font-heading-family); font-size: 2.4rem; }
+@media (min-width: 990px) { .orven-categories__grid { grid-template-columns: repeat(4, 1fr); gap: 1.6rem; } }
+
+/* ---------- 9. STORY ---------- */
+.orven-story { padding: 7rem 0; }
+.orven-story__grid { display: grid; gap: 4rem; align-items: center; justify-items: center; text-align: center; }
+.orven-story__crest { width: 18rem; height: auto; }
+.orven-story__text { max-width: 56rem; margin: 2rem auto 0; font-size: 1.6rem; }
+.orven-story__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 4rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+.orven-story__facts strong { display: block; font-family: var(--font-heading-family); font-size: 2.2rem; font-weight: 400; }
+.orven-story__facts span { font-size: 1.2rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+@media (min-width: 990px) {
+  .orven-story__grid { grid-template-columns: auto 1fr; justify-items: start; text-align: left; gap: 8rem; }
+  .orven-story__crest { width: 26rem; }
+  .orven-story__text { margin-left: 0; }
+  .orven-story__facts { justify-content: flex-start; }
+}
+
+/* ---------- 10. PRODUCT CARDS ---------- */
+.card__heading { font-family: var(--font-heading-family); font-size: 1.7rem; }
+.card-wrapper .price { letter-spacing: .06em; }
+
+/* ---------- 11. FOOTER ---------- */
+.footer .footer-block__heading { letter-spacing: .24em; text-transform: uppercase; font-size: 1.2rem; font-family: var(--font-body-family); }
+.footer .footer-block__details-content .list-menu__item--link { font-size: 1.4rem; }
+
+/* ---------- 12. BUILD YOUR BOX (page) ----------
+   Markup: sections/build-your-box.liquid · JS: assets/build-your-box.js */
+.byb { padding: 5rem 0 12rem; }
+.byb__intro { max-width: 70rem; margin-bottom: 4rem; }
+.byb__eyebrow { margin: 0 0 1rem; font-size: 1.15rem; letter-spacing: .32em; text-transform: uppercase; opacity: .7; }
+.byb__title { margin: 0; font-size: clamp(4.4rem, 8vw, 8rem); line-height: 1; }
+.byb__text { margin-top: 1.6rem; font-size: 1.6rem; }
+.byb__steps { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin: 2.4rem 0 0; padding: 0; list-style: none; font-size: 1.4rem; }
+.byb__steps span { margin-right: .6rem; font-family: var(--font-heading-family); color: var(--orven-oxblood); }
+
+.byb__layout { display: grid; gap: 3rem; align-items: start; }
+.byb__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+
+.byb-card { display: flex; flex-direction: column; }
+.byb-card__media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #e6e0d6; outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .25s; }
+.byb-card__img { width: 100%; height: 100%; object-fit: cover; }
+.byb-card__check {
+  position: absolute; top: 1rem; left: 1rem; padding: .4rem 1rem;
+  background: var(--orven-oxblood); color: #f4f1ec; font-size: 1.1rem; letter-spacing: .14em; text-transform: uppercase;
+  opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .25s;
+}
+.byb-card.is-picked .byb-card__media { outline-color: var(--orven-oxblood); }
+.byb-card.is-picked .byb-card__check { opacity: 1; transform: none; }
+.byb-card__info { display: grid; gap: .8rem; padding-top: 1.2rem; }
+.byb-card__title { margin: 0; font-size: 1.6rem; line-height: 1.3; }
+.byb-card__price { margin: 0; font-size: 1.4rem; opacity: .8; }
+.byb-card__size {
+  width: 100%; min-height: 4.4rem; padding: 0 1.2rem;
+  border: 1px solid rgba(17, 17, 17, .3); background: transparent; font: inherit; font-size: 1.4rem;
+}
+.byb-card__toggle { width: 100%; min-height: 4.4rem; padding: 0 1rem; font-size: 1.2rem; }
+.byb-card.is-picked .byb-card__toggle { background: #111; color: #f4f1ec; }
+.byb-card__toggle:disabled { opacity: .35; cursor: not-allowed; }
+
+/* Tray: bottom sheet on phone, sticky sidebar on desktop */
+.byb-tray {
+  position: fixed; z-index: 3; left: 0; right: 0; bottom: 0;
+  padding: 1.4rem 1.6rem calc(1.4rem + env(safe-area-inset-bottom));
+  background: #0e0e0e; color: #f4f1ec; box-shadow: 0 -10px 30px rgba(0, 0, 0, .25);
+}
+.byb-tray__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.byb-tray__title { margin: 0; font-size: 2rem; color: #f4f1ec; }
+.byb-tray__count { margin: 0; font-size: 1.3rem; opacity: .8; }
+.byb-tray__progress { height: 3px; margin: 1rem 0; background: rgba(244, 241, 236, .2); }
+.byb-tray__progress span { display: block; height: 100%; width: 0; background: var(--orven-gold); transition: width .35s var(--orven-ease); }
+.byb-tray__slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.byb-slot { position: relative; display: flex; align-items: center; gap: .8rem; min-height: 6rem; padding: .6rem; background: rgba(244, 241, 236, .08); }
+.byb-slot img { width: 4rem; height: 5rem; object-fit: cover; flex: none; }
+.byb-slot__text { display: none; min-width: 0; font-size: 1.2rem; }
+.byb-slot__text strong { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.byb-slot__text span { opacity: .7; }
+.byb-slot__remove {
+  position: absolute; top: .2rem; right: .2rem; width: 2.4rem; height: 2.4rem;
+  border: 0; background: #f4f1ec; color: #111; font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.byb-slot--empty { justify-content: center; border: 1px dashed rgba(244, 241, 236, .35); background: none; font-family: var(--font-heading-family); font-size: 2rem; opacity: .6; }
+.byb-tray__total { display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 1.4rem; }
+.byb-tray__total strong { font-size: 1.8rem; font-weight: 500; }
+.byb-tray__add { width: 100%; background: #f4f1ec; color: #0e0e0e; }
+.byb-tray__add:disabled { opacity: .45; cursor: not-allowed; }
+.byb-tray__error { margin: .8rem 0 0; color: #ff9a9a; font-size: 1.3rem; }
+.byb-tray__note { display: none; margin: 1rem 0 0; font-size: 1.2rem; opacity: .6; }
+
+@media (min-width: 750px) {
+  .byb__grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 990px) {
+  .byb { padding-bottom: 8rem; }
+  .byb__layout { grid-template-columns: 1fr 36rem; gap: 4rem; }
+  .byb-tray { position: sticky; top: 12rem; left: auto; right: auto; bottom: auto; padding: 2.4rem; box-shadow: none; }
+  .byb-tray__slots { grid-template-columns: 1fr; }
+  .byb-slot__text { display: block; }
+  .byb-tray__note { display: block; }
+}
+
+/* ---------- 13. CART BOX GROUPING (cart page + drawer) ----------
+   Header row: snippets/orven-box-header.liquid
+   Item rows inside a box get .cart-item--in-box (main-cart-items / cart-drawer) */
+.cart-box__header td { padding: 2rem 0 .6rem; }
+.cart-box__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem;
+  padding: 1.2rem 1.4rem; background: #0e0e0e; color: #f4f1ec;
+}
+.cart-box__icon { display: inline-flex; color: var(--orven-gold); }
+.cart-box__title { display: grid; flex: 1; min-width: 14rem; }
+.cart-box__title strong { font-family: var(--font-heading-family); font-size: 1.8rem; font-weight: 400; }
+.cart-box__title span { font-size: 1.2rem; letter-spacing: .08em; opacity: .7; }
+.cart-box__total { font-size: 1.5rem; }
+.cart-box__remove {
+  padding: .4rem 0; border: 0; border-bottom: 1px solid currentColor; background: none;
+  color: inherit; font: inherit; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+}
+.cart-box__remove:disabled { opacity: .5; }
+.cart-item--in-box > td { background: rgba(14, 14, 14, .04); }
+.cart-item--in-box > td:first-child { box-shadow: inset 3px 0 0 #0e0e0e; padding-left: 1.2rem; }
+.cart-box__qty { font-size: 1.3rem; letter-spacing: .06em; opacity: .75; }
+/* Hide the box tray while the mobile menu or cart drawer is open (Dawn adds overflow-hidden-* to the body) */
+body[class*="overflow-hidden"] .byb-tray { display: none; }
