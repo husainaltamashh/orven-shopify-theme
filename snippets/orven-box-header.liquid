@@ -1,0 +1,61 @@
+{%- comment -%}
+  =========================================================================
+  ORVEN · BOX HEADER ROW
+  Rendered in the cart page (sections/main-cart-items.liquid) and the
+  cart drawer (snippets/cart-drawer.liquid), once per box.
+
+  How boxes work:
+    "Build your box" (sections/build-your-box.liquid) adds 3 products in
+    ONE request. Every line gets the same hidden line-item property
+    `_box_id`. The cart then loops over each box id and prints this
+    header row followed by that box's items, so they show as one box.
+
+  Accepts:
+    box_id: {String} the shared `_box_id` value of the items in this box
+
+  Usage:
+    {% render 'orven-box-header', box_id: group %}
+  =========================================================================
+{%- endcomment -%}
+
+{%- liquid
+  # Add up this box's pieces and price
+  assign box_count = 0
+  assign box_total = 0
+  assign box_name = 'Your Orven Box'
+
+  for line in cart.items
+    if line.properties['_box_id'] == box_id
+      assign box_count = box_count | plus: line.quantity
+      assign box_total = box_total | plus: line.final_line_price
+      if line.properties['_box_name'] != blank
+        assign box_name = line.properties['_box_name']
+      endif
+    endif
+  endfor
+-%}
+
+<tr class="cart-box__header" role="row" data-box-id="{{ box_id | escape }}">
+  <td colspan="5" role="cell">
+    <div class="cart-box__bar">
+      <span class="cart-box__icon" aria-hidden="true">
+        {%- comment -%} Simple box icon {%- endcomment -%}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>
+        </svg>
+      </span>
+
+      <div class="cart-box__title">
+        <strong>{{ box_name | escape }}</strong>
+        <span>{{ box_count }} pieces · packed together</span>
+      </div>
+
+      <span class="cart-box__total">{{ box_total | money }}</span>
+
+      {%- comment -%} Removes every item in this box at once (assets/orven-box.js) {%- endcomment -%}
+      <orven-box-remove data-box-id="{{ box_id | escape }}">
+        <button type="button" class="cart-box__remove">Remove box</button>
+      </orven-box-remove>
+    </div>
+  </td>
+</tr>
